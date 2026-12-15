@@ -1,0 +1,386 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Internship Bridge</title>
+<meta name="claude:search" content="Оюутнуудад зориулсан дадлагын самбар. Дадлагын зар хайх, ур чадвараар тохируулах, AI-ийн тусламжтай CV болон танилцуулах захидал бэлтгэх, ярилцлагын дасгал хийх хуудас. Дадлага, ажлын байр, CV builder-тэй төстэй.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: bridge hero, then skill-matched listing board, preparation, employer form */
+:root{--bg:#fafbfc;--card:#fff;--fg:#17202e;--mute:#5b6678;--line:#e3e7ee;--accent:#2563eb;--onaccent:#fff;--deep:#eaf1ff;--ondeep:#17202e;--soft:#eef2f8;
+--display:'Inter',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#181b21;--fg:#eceef2;--mute:#9aa3b2;--line:#2a2f39;--accent:#6ea0ff;--onaccent:#0a1630;--deep:#151c2b;--ondeep:#eceef2;--soft:#232833;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#181b21;--fg:#eceef2;--mute:#9aa3b2;--line:#2a2f39;--accent:#6ea0ff;--onaccent:#0a1630;--deep:#151c2b;--ondeep:#eceef2;--soft:#232833;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.25;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-weight:800}
+h1{font-size:clamp(1.7rem,5vw,3.1rem)}h2{font-size:clamp(1.3rem,3vw,1.8rem)}h3{font-size:1rem}
+a{color:inherit}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-block:16px}
+.logo{font-family:var(--display);font-weight:700}.logo span{color:var(--accent)}
+.links{display:flex;gap:18px;flex-wrap:wrap}.links a{text-decoration:none;color:var(--mute)}
+button,input,select,textarea{font:inherit;color:inherit}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn{background:var(--accent);color:var(--onaccent);border:0;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{background:var(--deep);color:var(--ondeep)}
+.hero .wrap{padding-block:56px 0}
+.hero p{max-width:56ch;opacity:.85}
+
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.bridge{display:block;width:100%;height:auto;margin-top:24px}
+.ends{display:flex;justify-content:space-between;padding-block:10px 18px;font-weight:500;font-size:.9rem}
+section .wrap{padding-block:52px 0}
+.sub{color:var(--mute);margin:8px 0 22px;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:18px}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.list{display:grid;gap:12px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.meta{color:var(--mute);font-size:.9rem}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.tags span{background:var(--soft);border-radius:6px;padding:2px 9px;font-size:.82rem}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.match{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+label.check{display:flex;gap:10px;padding:8px 0;cursor:pointer}label.check input{width:auto}
+progress{width:100%;accent-color:var(--accent)}
+ol.steps{padding-left:20px;margin:0}ol.steps li{margin-bottom:12px}
+form{display:grid;gap:10px}
+.note{color:var(--mute);font-size:.88rem}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);width:min(440px,calc(100% - 32px));padding:22px}
+dialog::backdrop{background:#0008}
+.grp{margin-top:18px;font-size:1.15rem}.grp:first-child{margin-top:0}.grpd{margin:-6px 0 0}
+.badge.st1{background:var(--accent);color:var(--onaccent)}.badge.st2{background:#15803d;color:#fff}.badge.st3{background:#b91c1c;color:#fff}
+.badge{font-size:.82rem;font-weight:500;border-radius:6px;padding:2px 9px;background:var(--soft)}
+.badge.soon{background:var(--accent);color:var(--onaccent)}
+.job{transition:transform .15s,border-color .15s}.job:hover{transform:translateY(-2px);border-color:var(--accent)}
+.title{background:none;border:0;padding:0;cursor:pointer;text-align:left;font-family:var(--display);font-weight:700;font-size:1rem}
+.title:hover{color:var(--accent)}
+.mine{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.mine select{width:auto}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0 0 12px;min-width:0}
+.panel{min-width:0}
+dialog ul{padding-left:20px}
+ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+section{scroll-margin-top:80px}
+.find{display:flex;gap:8px;max-width:560px;margin:22px 0 12px;flex-wrap:wrap}.find input{flex:1 1 220px;width:auto;color:var(--fg)}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.quick button{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer;color:var(--ondeep)}
+.quick button:hover{border-color:var(--accent);color:var(--accent)}
+.bridge .cable{stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1.6s ease-out}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.question{font-family:var(--display);font-size:1.15rem;line-height:1.5;margin:6px 0 14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}details p{margin:10px 0 0;color:var(--mute)}
+@media(max-width:700px){nav .wrap{padding-block:10px}.links{flex-wrap:nowrap;overflow-x:auto;width:100%;white-space:nowrap;font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){.bridge .cable{animation:none}.job{transition:none}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;cursor:pointer;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--onaccent);font-weight:700}
+.links a[aria-current]{color:var(--fg);font-weight:700;box-shadow:0 2px 0 var(--accent)}
+.links{padding-bottom:3px}
+@media(max-width:700px){.cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+footer .wrap{padding-block:48px 28px;color:var(--mute);font-size:.9rem}
+@media(max-width:700px){.filters,.grid{grid-template-columns:1fr}.job{grid-template-columns:1fr}.side{flex-direction:row;align-items:center;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ai{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}.btn.sm{padding:6px 13px;font-size:.88rem}
+.aibox{margin-top:24px}.aibox pre{background:var(--soft);border-radius:8px;padding:14px;margin:12px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+.tplbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#talk textarea,#cvf textarea{resize:vertical}
+</style>
+
+<nav><div class="wrap"><div class="logo">Internship<span>Bridge</span></div>
+<div class="links"><a href="#home">Нүүр</a><a href="#jobs">Дадлага</a><a href="#my">Миний хүсэлт</a><a href="#cv">CV ба бэлтгэл</a><a href="#org">Байгууллага</a></div></div></nav>
+
+<header class="hero" data-v="home"><div class="wrap">
+<h1>Сургуулиас ажил хүртэлх гүүр</h1>
+<p>Дадлагын зар, хугацаа, шаардлага нэг дор. Ур чадвараа сонгоод өөрт тохирох дадлага, төслөө олоорой.</p>
+<form class="find" id="find"><input id="h-q" type="search" placeholder="Жишээ нь: веб, санхүү, дизайн" aria-label="Дадлага хайх"><button class="btn">Хайх</button></form>
+<div class="quick"><button type="button" data-t="Танилцах дадлага">Танилцах дадлага</button><button type="button" data-t="Мэргэжлийн дадлага">Мэргэжлийн дадлага</button><button type="button" data-t="Богино төсөл">Богино төсөл</button></div>
+<svg class="bridge" viewBox="0 0 1000 170" aria-hidden="true" fill="none" style="stroke:var(--accent)" stroke-width="4">
+<path class="cable" pathLength="1" d="M0 140 Q110 120 220 20 Q500 230 780 20 Q890 120 1000 140"/>
+<path d="M220 20V170M780 20V170M0 140H1000"/>
+<path stroke-width="1.5" d="M60 129V140M110 107V140M160 73V140M290 79V140M360 108V140M430 123V140M500 127V140M570 123V140M640 108V140M710 79V140M840 73V140M890 107V140M940 129V140"/></svg>
+<div class="ends"><span>Оюутан · Их сургууль</span><span>Байгууллага</span></div>
+</div></header>
+
+<section id="soon" data-v="home"><div class="wrap">
+<h2>Удахгүй хаагдах зарууд</h2><p class="sub">Хугацаа нь хамгийн ойр байгаа жишээ зарууд.</p>
+<div class="cards" id="feat"></div></div></section>
+
+<section id="how" data-v="home"><div class="wrap">
+<h2>Гурван алхам</h2><p class="sub">Хайхаас хүсэлт илгээх хүртэл.</p>
+<div class="cards">
+<a class="card" href="#jobs"><span class="num">1</span><h3>Дадлагаа ол</h3><span class="meta">Ур чадвараа сонгоод тохирох зараа хар.</span></a>
+<a class="card" href="#cv"><span class="num">2</span><h3>Бэлтгэлээ хий</h3><span class="meta">CV үүсгэж, ярилцлагын дасгал хий.</span></a>
+<a class="card" href="#my"><span class="num">3</span><h3>Явцаа хяна</h3><span class="meta">Хүсэлт бүрийнхээ төлөвийг тэмдэглэ.</span></a>
+</div></div></section>
+
+<section id="jobs" data-v="jobs"><div class="wrap">
+<h2>Танд тохирох боломжууд</h2>
+<p class="sub">Эзэмшсэн ур чадвараа дарж сонгоход тохирлын хувиар эрэмбэлнэ. Доорх зарууд бүгд жишээ өгөгдөл.</p>
+<div class="chips" id="skills"></div>
+<div class="filters">
+<input id="q" type="search" placeholder="Нэр, байгууллагаар хайх" aria-label="Хайх">
+<select id="type" aria-label="Төрөл"><option value="">Бүх төрөл</option><option>Танилцах дадлага</option><option>Мэргэжлийн дадлага</option><option>Богино төсөл</option></select>
+<select id="pay" aria-label="Нөхцөл"><option value="">Бүх нөхцөл</option><option value="paid">Цалинтай</option><option value="flex">Уян хуваарь / зайнаас</option><option value="saved">Хадгалсан</option></select>
+</div>
+<div class="list" id="list" aria-live="polite"></div>
+</div></section>
+
+<section id="my" data-v="jobs"><div class="wrap">
+<h2>Миний хүсэлтүүд</h2>
+<p class="sub">Хүсэлт бүрийн төлвийг байгууллага шийднэ. Та өөрөө өөрчилж чадахгүй, шийдвэр гарахад энд шинэчлэгдэнэ.</p>
+<div class="panel" id="apps"></div>
+</div></section>
+
+<section id="cv" data-v="cv"><div class="wrap">
+<h2>CV үүсгэх</h2>
+<p class="sub">Талбараа бөглөхөд CV шууд бэлэн болно. Дээр сонгосон ур чадвар автоматаар орно. AI товчнууд таны бичсэн зүйлийг сайжруулж, сонгосон зарт тааруулна.</p>
+<div class="grid">
+<div class="panel"><form id="cvf">
+<div class="tplbar" id="tpls" role="group" aria-label="CV загвар"></div>
+<input id="v-name" placeholder="Овог нэр" aria-label="Овог нэр">
+<div class="two"><input id="v-school" placeholder="Сургууль, мэргэжил, курс" aria-label="Сургууль"><input id="v-gpa" placeholder="Голч дүн, төгсөх он" aria-label="Голч"></div>
+<div class="two"><input id="v-contact" placeholder="Утас, и-мэйл" aria-label="Холбоо барих"><input id="v-link" placeholder="LinkedIn / портфолио холбоос" aria-label="Холбоос"></div>
+<textarea id="v-goal" rows="2" placeholder="Зорилго (хоосон орхиж AI-аар бичүүлж болно)" aria-label="Зорилго"></textarea>
+<textarea id="v-work" rows="4" placeholder="Төсөл, туршлага (мөр бүрт нэг). Жишээ: Ангийн төсөлд 4 хүний багаар вэбсайт хийсэн" aria-label="Туршлага"></textarea>
+<textarea id="v-act" rows="2" placeholder="Сайн дурын ажил, клуб, уралдаан (мөр бүрт нэг)" aria-label="Үйл ажиллагаа"></textarea>
+<div class="two"><input id="v-lang" placeholder="Хэл: Монгол (төрөлх), Англи (B1)" aria-label="Хэл"><input id="v-cert" placeholder="Сертификат, сургалт" aria-label="Сертификат"></div>
+<select id="v-job" aria-label="Зарт тааруулах"><option value="">Зар сонгож CV-гээ тааруулах (заавал биш)</option></select>
+</form>
+<div class="ai" id="v-btns"></div>
+<p class="note" id="v-msg">AI нь ноорог гаргана. Баримт, тоо, нэрээ өөрөө шалгаарай.</p></div>
+<div class="panel"><pre id="v-out"></pre><div class="row"><button type="button" class="btn" id="v-copy">Хуулах</button><button type="button" class="btn ghost" id="v-dl" hidden>.txt татах</button><button type="button" class="btn ghost" id="v-undo" hidden>AI өөрчлөлтийг буцаах</button></div>
+<p class="note" style="margin-top:10px" id="v-sc"></p></div>
+</div>
+<div class="panel aibox" id="v-aibox" hidden><h3 id="v-aititle"></h3><pre id="v-ai"></pre><div class="row"><button type="button" class="btn ghost sm" id="v-aicopy">Хуулах</button></div></div>
+</div></section>
+
+<section id="tips" data-v="cv"><div class="wrap">
+<h2>CV-д юу бичих вэ</h2><p class="sub">Хэсэг бүрийн товч заавар, жишээтэй.</p>
+<details><summary>Зорилго: 2–3 өгүүлбэр</summary><p>Хэн бэ, юу чадах, ямар дадлага хүсэж байгаагаа бич. Жишээ: «Мэдээллийн технологийн 3-р курсийн оюутан. HTML/CSS, JavaScript-ээр 3 төсөл хийсэн. Веб хөгжүүлэлтийн дадлагаар багаар ажиллах туршлага хуримтлуулахыг зорьж байна.»</p></details>
+<details><summary>Туршлага: үйлдэл + үр дүн</summary><p>Үйл үгээр эхэл (хийсэн, зохион байгуулсан, сайжруулсан), боломжтой бол тоо нэм. «Багийн ажил хийсэн» гэхээс «4 хүний багт хуудас хийж, хугацаанаас 2 өдрийн өмнө хүлээлгэн өгсөн» нь илүү хүчтэй.</p></details>
+<details><summary>Туршлагагүй бол</summary><p>Хичээлийн төсөл, бие даалт, клуб, сайн дурын ажил, өөрийн хийсэн жижиг бүтээл бүгд туршлага болно. Юу хийсэн, юу сурсан, ямар үр дүн гарсныг бич.</p></details>
+<details><summary>Ур чадвар: бодит байх</summary><p>Зарын шаардлагатай давхцах ур чадвараа эхэнд бич. Мэдэхгүй зүйлээ бүү оруул, ярилцлагад заавал асууна. Түвшнийг (анхан, дунд) тодорхой бич.</p></details>
+<details><summary>Хэлбэр, ширхэгийн дүрэм</summary><p>Нэг хуудас. Нэг төрлийн фонт. Мэргэжлийн и-мэйл хаяг. PDF болгож илгээ. Нэр, утас, и-мэйл алдаагүй эсэхийг хоёр удаа шалга. Зураг заавал биш.</p></details>
+<details><summary>Танилцуулах захидал хэзээ хэрэгтэй вэ</summary><p>Зарт шаардсан, эсвэл CV дээр хоосон зай үлдсэн үед. 3 догол мөр: яагаад энэ байгууллага, миний юу нь тохирох, хэзээ ярилцах боломжтой.</p></details>
+</div></section>
+
+<section id="prep" data-v="cv"><div class="wrap">
+<h2>Хүсэлт гаргахаасаа өмнө бэлд</h2>
+<p class="sub">CV, портфолио, ярилцлагын бэлтгэлээ алхам алхмаар шалгаарай.</p>
+<div class="grid">
+<div class="panel"><h3>Бэлэн байдал: <span id="pct">0%</span></h3><progress id="bar" max="10" value="0"></progress><div id="checks"></div><div class="ai"><button type="button" class="btn sm" id="p-ai">AI бэлтгэлийн төлөвлөгөө</button></div><pre id="p-out" hidden style="margin-top:12px"></pre></div>
+<div class="panel"><h3 style="margin-bottom:14px">Дадлага хэрхэн явах вэ</h3>
+<ol class="steps"><li><b>Хүсэлт илгээх.</b> CV, портфолиогоо хавсаргана.</li><li><b>Ярилцлага, жишиг даалгавар.</b> Байгууллага ур чадвартай тань танилцана.</li><li><b>Зорилт тохирох.</b> Юу сурч, юу хийхээ эхний өдөр бичиж авна.</li><li><b>Хоёр талын үнэлгээ.</b> Оюутан, байгууллага бие биедээ санал өгнө.</li><li><b>Портфолио.</b> Хийсэн ажлаа нэмнэ.</li></ol></div>
+</div></div></section>
+
+<section id="talk" data-v="cv"><div class="wrap">
+<h2>Ярилцлагын дасгал</h2>
+<p class="sub">Асуултад хариулж бичээд AI-аар үнэлүүлээрэй, эсвэл чангаар хариулж үзээд зөвлөмжийг нь нээж шалгаарай.</p>
+<div class="panel"><div class="meta" id="t-num"></div><p class="question" id="t-q"></p><p id="t-tip" hidden></p><textarea id="t-ans" rows="3" placeholder="Хариултаа энд бичээд AI-аар үнэлүүлээрэй" aria-label="Хариулт" style="margin-bottom:12px"></textarea>
+<div class="row"><button type="button" class="btn ghost" id="t-show">Зөвлөмж харах</button><button type="button" class="btn" id="t-next">Дараагийн асуулт</button><button type="button" class="btn ghost" id="t-ai">AI-аар үнэлүүлэх</button></div><pre id="t-fb" hidden style="margin-top:12px"></pre></div>
+</div></section>
+
+<section id="faq" data-v="home"><div class="wrap">
+<h2>Түгээмэл асуулт</h2><p class="sub">Оюутнуудад хамгийн их тулгардаг эргэлзээ.</p>
+<details><summary>Туршлагагүй бол яах вэ?</summary><p>Танилцах дадлага эсвэл богино төслөөс эхлээрэй. Хичээлийн бие даалт, багийн ажлаа ч CV-д туршлага болгон бичиж болно.</p></details>
+<details><summary>Хичээлтэйгээ яаж зохицуулах вэ?</summary><p>Шүүлтүүрээс «Уян хуваарь / зайнаас»-ыг сонгоорой. Боломжтой цагаа хүсэлтдээ тодорхой бич.</p></details>
+<details><summary>Цалингүй дадлага хийх хэрэгтэй юу?</summary><p>Юу сурах, ментортой эсэх, хугацаа, замын зардлаа урьдчилж тооцоод шийдээрэй.</p></details>
+</div></section>
+
+<section id="org" data-v="org"><div class="wrap"><div class="grid">
+<div><h2>Байгууллагад</h2><p class="sub">Шаардах ур чадвараа тодорхой бичвэл тохирох оюутнууд олдоно. Урт дадлагаас гадна богино кейс, төсөл ч оруулж болно.</p></div>
+<div class="panel"><form id="post">
+<input id="o-org" required placeholder="Байгууллагын нэр" aria-label="Байгууллагын нэр">
+<input id="o-title" required placeholder="Дадлагын нэр" aria-label="Дадлагын нэр">
+<select id="o-type" aria-label="Төрөл"><option>Танилцах дадлага</option><option>Мэргэжлийн дадлага</option><option>Богино төсөл</option></select>
+<input id="o-skills" required placeholder="Ур чадвар (таслалаар)" aria-label="Ур чадвар">
+<button class="btn">Зар нэмэх</button>
+<p class="note" id="o-msg">Туршилтын хувилбар: зар зөвхөн энэ хуудсанд харагдана, хуудас сэргээхэд арилна.</p></form></div>
+</div></div></section>
+
+<section id="inbox-s" data-v="org"><div class="wrap">
+<h2>Ирсэн хүсэлтүүд</h2>
+<p class="sub">Байгууллагын самбар. Хүсэлтийг ярилцлагад урих, зөвшөөрөх эсвэл татгалзах боломжтой. Туршилтын хувилбарт оюутны болон байгууллагын тал нэг хөтөч дээр холбогдсон байна.</p>
+<div class="panel" id="inbox"></div></div></section>
+
+<dialog id="info"><h3 id="i-title"></h3><p class="meta" id="i-meta"></p><p id="i-desc"></p><b>Юу сурах вэ</b><ul id="i-learn"></ul><p id="i-gap"></p>
+<div class="row"><button type="button" class="btn" id="i-apply">Хүсэлт илгээх</button><button type="button" class="btn ghost" id="i-close">Хаах</button></div></dialog>
+
+<footer><div class="wrap">Internship Bridge · 3-р баг · Загвар хувилбар</div></footer>
+
+<dialog id="dlg"><form id="apply">
+<h3 id="d-title"></h3>
+<input id="a-name" required placeholder="Овог нэр" aria-label="Овог нэр">
+<input id="a-mail" required type="email" placeholder="И-мэйл" aria-label="И-мэйл">
+<textarea id="a-why" rows="3" placeholder="Яагаад энэ дадлагыг сонирхож байна вэ?" aria-label="Танилцуулга"></textarea>
+<p class="note" id="a-msg">Туршилтын хувилбар: мэдээлэл хаашаа ч илгээгдэхгүй.</p>
+<div class="row"><button class="btn" id="a-send">Илгээж турших</button><button type="button" class="btn ghost" id="a-close">Хаах</button></div>
+</form></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const T=["Танилцах дадлага","Мэргэжлийн дадлага","Богино төсөл"];
+const D=n=>{const t=new Date();t.setDate(t.getDate()+n);return t.getFullYear()+"."+String(t.getMonth()+1).padStart(2,"0")+"."+String(t.getDate()).padStart(2,"0")};
+const jobs=[
+{id:1,x:"Компанийн вебсайтын шинэ хуудсуудыг ментортой хамт хөгжүүлнэ.",l:["Git ашиглан багаар ажиллах", "Responsive хуудас хийх", "Код шалгуулж сайжруулах"],t:"Веб хөгжүүлэгч дадлагажигч",o:"Жишээ Софт ХХК",y:T[1],s:["HTML/CSS","JavaScript"],p:1,f:1,d:D(32)},
+{id:2,x:"Сошиал сувгийн нэг сарын контент төлөвлөгөө, постер бэлтгэнэ.",l:["Контент төлөвлөх", "Зорилтот хэрэглэгч тодорхойлох", "Портфолиод орох бодит ажил хийх"],t:"Маркетингийн контент төсөл",o:"Жишээ Медиа",y:T[2],s:["Контент","Дизайн"],p:0,f:1,d:D(11)},
+{id:3,x:"Санхүүгийн албанд баримт бүртгэх, тайлан нэгтгэхэд туслана.",l:["Анхан шатны баримт боловсруулах", "Excel тайлан гаргах", "Албаны ажлын дараалалтай танилцах"],t:"Санхүүгийн албаны дадлага",o:"Жишээ Санхүү ХХК",y:T[1],s:["Excel","Нягтлан"],p:1,f:0,d:D(45)},
+{id:4,x:"Дизайны багийн ажлыг ажиглаж, хэрэглэгчийн жижиг судалгаа хийнэ.",l:["Ярилцлага авах", "Wireframe зурах", "Санал хүлээн авах"],t:"UI/UX танилцах дадлага",o:"Жишээ Студи",y:T[0],s:["Дизайн","Судалгаа"],p:0,f:0,d:D(19)},
+{id:5,x:"Өгсөн өгөгдөл дээр шинжилгээ хийж, дүгнэлтээ танилцуулна.",l:["Өгөгдөл цэвэрлэх", "График гаргах", "Дүгнэлт тайлбарлах"],t:"Өгөгдөл шинжилгээний кейс",o:"Жишээ Дата",y:T[2],s:["Excel","Python","Судалгаа"],p:1,f:1,d:D(6)},
+{id:6,t:"Хүний нөөцийн албатай танилцах",o:"Жишээ Групп ХХК",y:T[0],s:["Харилцаа","Судалгаа"],p:0,f:0,d:D(24),x:"Хүний нөөцийн албаны ажлыг 1–2 долоо хоног ажиглаж, ажилтан сонгон шалгаруулалтын үйл явцтай танилцана.",l:["Ажлын зар бэлтгэх дараалал","Ярилцлага хэрхэн зохион байгуулдгийг харах","Анкет шүүх зарчим"]},
+{id:7,t:"Банкны үйлчилгээний танилцах дадлага",o:"Жишээ Банк",y:T[0],s:["Нягтлан","Харилцаа"],p:0,f:0,d:D(38),x:"Салбарын үйлчилгээ, харилцагчийн асуултад хэрхэн хариулдагтай 1 долоо хоног танилцана.",l:["Харилцагчийн үйлчилгээний стандарт","Үндсэн бүтээгдэхүүнүүд","Баримт бичгийн урсгал"]},
+{id:8,t:"Програм хангамжийн багтай танилцах",o:"Жишээ Тех ХХК",y:T[0],s:["HTML/CSS","JavaScript"],p:0,f:1,d:D(16),x:"Хөгжүүлэгч, тестер, төслийн менежерүүд хэрхэн хамтран ажилладагийг 2 долоо хоног ажиглана.",l:["Спринт, хурлын арга барил","Кодын тойм (code review) үзэх","Багийн хэрэгслүүд"]},
+{id:9,t:"Сургалтын төвийн танилцах дадлага",o:"Жишээ Академи",y:T[0],s:["Харилцаа","Контент"],p:0,f:0,d:D(9),x:"Хичээл төлөвлөх, суралцагчтай харилцах, сургалтын материал бэлтгэхийг ажиглана.",l:["Хичээлийн төлөвлөгөө гаргах","Суралцагчийн санал авах","Сургалтын контент бэлтгэх"]},
+{id:10,t:"Дата аналитик дадлагажигч",o:"Жишээ Аналитикс ХХК",y:T[1],s:["Python","Excel"],p:1,f:1,d:D(28),x:"Борлуулалтын өгөгдлийг цэвэрлэж, сар бүрийн тайлан, график бэлтгэхэд ментортой хамт ажиллана.",l:["Python-оор өгөгдөл боловсруулах","Excel-ийн pivot тайлан","Үр дүнг менежерт танилцуулах"]},
+{id:11,t:"График дизайнер дадлагажигч",o:"Жишээ Брэнд Студи",y:T[1],s:["Дизайн","Контент"],p:1,f:0,d:D(21),x:"Постер, сошиал баннер, брэндийн материал зохиож, дизайнерын багт 2–3 сар ажиллана.",l:["Брэндийн хэв маяг баримтлах","Хэвлэх болон цахим файл бэлтгэх","Санал авч засвар хийх"]},
+{id:12,t:"Харилцагчийн үйлчилгээний дадлага",o:"Жишээ Телеком",y:T[1],s:["Харилцаа","Англи хэл"],p:1,f:0,d:D(52),x:"Дуудлагын төв болон чатын үйлчилгээнд ахлагчийн удирдлага дор харилцагчид хариулна.",l:["Гомдол шийдвэрлэх алхам","Мэдлэгийн санг ашиглах","Англи хэлээр энгийн хариулт бичих"]},
+{id:13,t:"Лэндинг хуудас хийх төсөл",o:"Жишээ Старт-ап",y:T[2],s:["HTML/CSS","JavaScript","Дизайн"],p:0,f:1,d:D(13),x:"Шинэ бүтээгдэхүүний нэг хуудастай вэбсайтыг 2 долоо хоногт зохион бүтээнэ.",l:["Хуудасны бүтэц төлөвлөх","Утсанд тохирох харагдац","Хийсэн ажлаа портфолиод оруулах"]},
+{id:14,t:"Зах зээлийн судалгааны кейс",o:"Жишээ Консалтинг",y:T[2],s:["Судалгаа","Excel"],p:0,f:1,d:D(34),x:"Өгсөн салбарын өрсөлдөгчдийг харьцуулж, товч дүгнэлт бүхий танилцуулга бэлтгэнэ.",l:["Эх сурвалж олж шалгах","Харьцуулсан хүснэгт гаргах","Дүгнэлтээ 5 слайдад багтаах"]},
+{id:15,t:"Богино видео тизер монтажлах",o:"Жишээ Продакшн",y:T[2],s:["Видео","Контент"],p:1,f:1,d:D(8),x:"Өгсөн бичлэгээс 30–60 секундын сурталчилгааны тизер монтажилна.",l:["Түүх зохиомж","Дуу, хадмал нэмэх","Платформд тохируулж экспортлох"]}];
+const all=["HTML/CSS","JavaScript","Python","Excel","Дизайн","Контент","Видео","Судалгаа","Нягтлан","Харилцаа","Англи хэл"];
+const desc={"Танилцах дадлага":"1–2 долоо хоног. Салбар, ажлын орчинтой танилцах.","Мэргэжлийн дадлага":"1–3 сар. Мэргэжлийн бодит ажилд оролцох.","Богино төсөл":"1–4 долоо хоног. Нэг кейс, нэг бүтээл хийж портфолио бүрдүүлэх."};
+const mine=new Set(load("ib-skills",[])), saved=new Set(load("ib-saved",[]));
+all.forEach(s=>{const b=el("button","chip",s);b.type="button";b.setAttribute("aria-pressed",mine.has(s));
+b.onclick=()=>{mine.has(s)?mine.delete(s):mine.add(s);b.setAttribute("aria-pressed",mine.has(s));save("ib-skills",[...mine]);render();cv()};$("skills").append(b)});
+const score=j=>mine.size?Math.round(j.s.filter(s=>mine.has(s)).length/j.s.length*100):0;
+function render(){
+const q=$("q").value.trim().toLowerCase(),y=$("type").value,p=$("pay").value;
+const r=jobs.filter(j=>(!q||(j.t+j.o).toLowerCase().includes(q))&&(!y||j.y===y)&&(p!=="paid"||j.p)&&(p!=="flex"||j.f)&&(p!=="saved"||saved.has(j.id))).sort((a,b)=>score(b)-score(a));
+const card=j=>{
+const c=el("article","job"),l=el("div"),tags=el("div","tags"),side=el("div","side");
+j.s.forEach(s=>tags.append(el("span",null,s)));
+const h3=el("h3"),tb=el("button","title",j.t);tb.type="button";tb.onclick=()=>info(j);h3.append(tb);
+l.append(h3,el("div","meta",[j.o,j.y,j.p?"Цалинтай":"Цалингүй",j.f?"Уян хуваарь":"Оффис дээр",j.d&&"Хугацаа "+j.d].filter(Boolean).join(" · ")),tags);
+if(j.d){const n=left(j.d);tags.append(el("span","badge"+(n>=0&&n<=14?" soon":""),n<0?"Хугацаа дууссан":n===0?"Өнөөдөр дуусна":n+" хоног үлдсэн"))}
+if(mine.size)side.append(el("div","match",score(j)+"% тохирно"));
+const row=el("div","row"),h=el("button","btn ghost",saved.has(j.id)?"★ Хадгалсан":"☆ Хадгалах"),a=el("button","btn","Хүсэлт илгээх");
+h.onclick=()=>{saved.has(j.id)?saved.delete(j.id):saved.add(j.id);save("ib-saved",[...saved].filter(i=>i<1000));render()};
+a.onclick=()=>apply(j);a.disabled=!!j.d&&left(j.d)<0;
+row.append(h,a);side.append(row);c.append(l,side);return c};
+const nodes=[];
+if(!mine.size&&!y)T.forEach(t=>{const g=r.filter(j=>j.y===t);if(g.length){nodes.push(el("h3","grp",t+" · "+g.length+" зар"),el("p","meta grpd",desc[t]));g.forEach(j=>nodes.push(card(j)))}});
+else r.forEach(j=>nodes.push(card(j)));
+$("list").replaceChildren(...nodes);
+if(!r.length)$("list").append(el("p","sub","Тохирох зар алга. Шүүлтүүрээ өөрчилж үзээрэй."))}
+["q","type","pay"].forEach(i=>$(i).oninput=render);
+$("apply").onsubmit=e=>{e.preventDefault();$("a-msg").textContent="Туршилт амжилттай. Бодит илгээлт хийгдээгүй.";$("a-send").hidden=true;
+if(!apps.some(a=>a.t===current.t&&a.o===current.o)){apps.push({t:current.t,o:current.o,s:0,n:$("a-name").value.trim(),m:$("a-mail").value.trim()});save("ib-apps",apps);mineList();compList()}};
+$("a-close").onclick=()=>$("dlg").close();
+$("post").onsubmit=e=>{e.preventDefault();
+jobs.unshift({id:Date.now(),t:$("o-title").value,o:$("o-org").value,y:$("o-type").value,s:$("o-skills").value.split(",").map(s=>s.trim()).filter(Boolean),p:0,f:0});
+e.target.reset();$("o-msg").textContent="Зар жагсаалтад нэмэгдлээ.";$("q").value=$("type").value=$("pay").value="";render()};
+const items=["CV нэг хуудсанд багтсан","Ур чадвараа жишээгээр баталсан","Портфолиод 2-оос дээш ажил орсон","Байгууллагын талаар судалсан","Ярилцлагын түгээмэл асуултад бэлдсэн","Хичээлийн хуваариа тооцсон","Танилцуулах захидал бэлдсэн","Ажил олгогчид и-мэйлээр бичих загвартай","Лавлагч (багш, ахлагч) нэг хүнтэй ярьсан","Ярилцлагад очих замаа, хувцсаа шийдсэн"];
+const done=new Set(load("ib-done",[]));
+const prog=()=>{$("bar").value=done.size;$("pct").textContent=Math.round(done.size/items.length*100)+"%"};
+items.forEach((t,i)=>{const l=el("label","check"),c=el("input");c.type="checkbox";c.id="c"+i;c.checked=done.has(i);
+c.onchange=()=>{c.checked?done.add(i):done.delete(i);save("ib-done",[...done]);prog()};l.append(c,t);$("checks").append(l)});
+const left=d=>{const[y,m,a]=d.split(".").map(Number),n=new Date();return Math.round((Date.UTC(y,m-1,a)-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+let current;
+function apply(j){current=j;$("apply").reset();$("a-send").hidden=false;$("a-msg").textContent="Туршилтын хувилбар: мэдээлэл хаашаа ч илгээгдэхгүй.";$("d-title").textContent=j.t;$("dlg").showModal()}
+function info(j){$("i-title").textContent=j.t;$("i-meta").textContent=j.o+" · "+j.y;$("i-desc").textContent=j.x||"Дэлгэрэнгүй тайлбар оруулаагүй байна.";
+$("i-learn").replaceChildren(...(j.l||["Байгууллагатай тохиролцоно"]).map(t=>el("li",null,t)));
+const g=j.s.filter(s=>!mine.has(s));$("i-gap").textContent=g.length?"Танд нэмж хэрэгтэй: "+g.join(", "):"Та шаардлагатай бүх ур чадварыг сонгосон байна.";
+$("i-apply").disabled=!!j.d&&left(j.d)<0;$("i-apply").onclick=()=>{$("info").close();apply(j)};$("info").showModal()}
+$("i-close").onclick=()=>$("info").close();
+const apps=load("ib-apps",[]),stages=["Хянаж байна","Ярилцлагад урьсан","Зөвшөөрсөн","Татгалзсан"];
+function mineList(){$("apps").replaceChildren(...apps.map((a,i)=>{const r=el("div","mine"),l=el("div"),w=el("div","row"),b=el("span","badge st"+a.s,stages[a.s]),x=el("button","btn ghost","Цуцлах");
+l.append(el("b",null,a.t),el("div","meta",a.o));x.onclick=()=>{apps.splice(i,1);save("ib-apps",apps);mineList();compList()};w.append(b,x);r.append(l,w);return r}));
+if(!apps.length)$("apps").append(el("div","note","Хүсэлт алга. Дээрх зараас сонгоод «Хүсэлт илгээх» товчийг дараарай."))}
+function compList(){$("inbox").replaceChildren(...apps.map(a=>{const r=el("div","mine"),l=el("div"),w=el("div","row");
+l.append(el("b",null,(a.n||"Оюутан")+" → "+a.t),el("div","meta",[a.o,a.m,stages[a.s]].filter(Boolean).join(" · ")));
+[["Ярилцлагад урих",1],["Зөвшөөрөх",2],["Татгалзах",3]].forEach(([t,k])=>{const b=el("button","btn"+(k===3?" ghost":""),t);b.disabled=a.s===k;b.onclick=()=>{a.s=k;save("ib-apps",apps);mineList();compList()};w.append(b)});
+r.append(l,w);return r}));
+if(!apps.length)$("inbox").append(el("div","note","Ирсэн хүсэлт алга. Оюутны талаас хүсэлт илгээвэл энд гарна."))}
+let tpl=0,backup=null;
+const TP=["Сонгодог","Орчин үеийн","Товч"];
+const TPB=TP.map((t,k)=>{const b=el("button","chip",t);b.type="button";b.onclick=()=>{tpl=k;TPB.forEach((x,i)=>x.setAttribute("aria-pressed",i===k));cv()};$("tpls").append(b);return b});TPB[0].setAttribute("aria-pressed",true);
+jobs.slice().forEach(j=>{const o=el("option",null,j.t+" · "+j.o);o.value=j.id;$("v-job").append(o)});
+const V=i=>$(i).value.trim(),L=i=>V(i).split("\n").filter(Boolean);
+function cvText(){const w=L("v-work"),a=L("v-act"),sk=[...mine].join(", "),g=V("v-goal")||"Мэргэжлийн чиглэлээр дадлага хийж, бодит туршлага хуримтлуулах.";
+const head=[V("v-name")||"Овог нэр",[V("v-school")||"Сургууль, мэргэжил, курс",V("v-gpa")].filter(Boolean).join(" · "),[V("v-contact")||"Утас, и-мэйл",V("v-link")].filter(Boolean).join(" · ")];
+const H=t=>tpl===1?"▌ "+t:tpl===2?t+":":t.toUpperCase();const B=t=>"• "+t;
+const sec=(t,b)=>b&&b.length?["",H(t),...b]:[];
+const parts=tpl===2?[...head,"",H("Зорилго"),g,...sec("Ур чадвар",[sk||"(дээрээс сонгоно уу)"]),...sec("Туршлага",(w.length?w:["Хийсэн төслөө энд бичнэ"]).map(B))]
+:[...head,...sec("Зорилго",[g]),...sec("Ур чадвар",[sk||"(дээрээс сонгоно уу)"]),...sec("Төсөл, туршлага",(w.length?w:["Хийсэн төслөө энд бичнэ"]).map(B)),...sec("Үйл ажиллагаа",a.map(B)),...sec("Хэл",V("v-lang")?[V("v-lang")]:[]),...sec("Сертификат",V("v-cert")?[V("v-cert")]:[])];
+return parts.join("\n")}
+function cv(){$("v-out").textContent=cvText();
+let p=0;[V("v-name"),V("v-school"),V("v-contact"),V("v-goal"),mine.size,L("v-work").length,V("v-lang"),V("v-link")].forEach(x=>{if(x)p++});
+$("v-sc").textContent="CV-ийн бөглөлт: "+Math.round(p/8*100)+"% · "+(L("v-work").length<2?"Дор хаяж 2 туршлага нэмбэл сайн.":"Туршлагын хэсэг хангалттай.")}
+$("cvf").oninput=cv;$("cvf").onsubmit=e=>e.preventDefault();
+$("v-copy").onclick=async()=>{try{await navigator.clipboard.writeText($("v-out").textContent);$("v-copy").textContent="Хуулсан"}catch{getSelection().selectAllChildren($("v-out"));$("v-copy").textContent="Сонгосон, одоо хуулна уу"}setTimeout(()=>$("v-copy").textContent="Хуулах",2000)};
+const go=()=>{location.hash==="#jobs"?route():location.hash="jobs"};
+$("find").onsubmit=e=>{e.preventDefault();$("q").value=$("h-q").value;$("type").value=$("pay").value="";render();go()};
+document.querySelectorAll(".quick button").forEach(b=>b.onclick=()=>{$("type").value=b.dataset.t;$("q").value=$("pay").value="";render();go()});
+const qs=[["Өөрийгөө танилцуулна уу.","Мэргэжил, хийсэн нэг ажил, энэ дадлагаас юу хүсэж байгаагаа 1 минутад багтаа."],
+["Яагаад манай байгууллагыг сонгосон бэ?","Байгууллагын нэг бодит ажил, бүтээгдэхүүнийг нэрлээд өөрийн сонирхолтой холбо."],
+["Багаар ажиллахад гарсан хүндрэлээ яриач.","Нөхцөл байдал, таны хийсэн зүйл, үр дүн гэсэн дарааллаар ярь."],
+["Таны сайжруулах шаардлагатай тал юу вэ?","Бодит нэг зүйлийг хэлээд, түүнийгээ яаж сайжруулж байгаагаа нэм."],
+["Бидэнд асуух зүйл байна уу?","Ментор хэн байх, эхний долоо хоногт юу хийх талаар асуу."],
+["Таны хамгийн бахархдаг төсөл аль нь вэ?","Таны үүрэг, хүндрэл, үр дүнг дарааллаар нь ярь. Тоо, хэмжигдэхүйц зүйл нэм."],
+["Шинэ зүйлийг хэрхэн хурдан сурдаг вэ?","Сурсан бодит жишээгээ хэл: эх сурвалж, дасгал, асуусан хүн."],
+["Хугацаа давхцсан үед яаж шийддэг вэ?","Эрэмбэлэх арга, багш эсвэл ахлагчтай ярьсан жишээ хэл."],
+["Хичээлтэйгээ дадлагыг яаж зохицуулах вэ?","Боломжтой цагаа тодорхой хэл, хуваарийн жишээ өг."],
+["Алдаа гаргасан тохиолдлоо ярь.","Алдаагаа шударгаар хүлээн зөвшөөр, юу сурсан, дараа нь юу өөрчилснөө хэл."],
+["Дадлагын төгсгөлд юуг хүртэл амжихыг хүсэж байна вэ?","1–2 тодорхой зорилт нэрлэ: ур чадвар, бүтээл, портфолио."],
+["Санал зөрөлдсөн хамтрагчтайгаа яаж ажилласан бэ?","Нөгөө талын байр суурийг ойлгосноо харуул, хамтдаа шийдсэн үр дүнгээ хэл."]];
+let qi=0;
+function ask(){$("t-num").textContent="Асуулт "+(qi+1)+" / "+qs.length;$("t-q").textContent=qs[qi][0];$("t-tip").textContent=qs[qi][1];$("t-tip").hidden=true;$("t-ans").value="";$("t-fb").hidden=true}
+$("t-show").onclick=()=>$("t-tip").hidden=false;$("t-next").onclick=()=>{qi=(qi+1)%qs.length;ask()};
+function feat(){$("feat").replaceChildren(...jobs.filter(j=>j.d&&left(j.d)>=0).sort((a,b)=>left(a.d)-left(b.d)).slice(0,3).map(j=>{
+const c=el("button","card");c.type="button";c.append(el("span","badge"+(left(j.d)<=14?" soon":""),left(j.d)+" хоног үлдсэн"),el("h3",null,j.t),el("span","meta",j.o+" · "+j.y));c.onclick=()=>info(j);return c}));
+document.querySelectorAll(".quick button").forEach(b=>b.textContent=b.dataset.t+" ("+jobs.filter(j=>j.y===b.dataset.t).length+")");
+$("soon").dataset.empty=$("feat").children.length?"":"1"}
+function route(){const id=location.hash.slice(1),t=id&&document.querySelector('section[id="'+CSS.escape(id)+'"]'),v=t?t.dataset.v:"home";
+document.querySelectorAll("[data-v]").forEach(e=>e.hidden=e.dataset.v!==v);
+document.querySelectorAll(".links a").forEach(a=>{const h=a.getAttribute("href").slice(1),on=h===(id==="my"?"my":v);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+if(t&&id!==v&&v!=="home")t.scrollIntoView();else scrollTo({top:0,behavior:"instant"})}
+addEventListener("hashchange",route);
+
+const jobCtx=()=>{const j=jobs.find(x=>String(x.id)===$("v-job").value);return j?"Зорьж буй дадлага: "+j.t+" ("+j.o+", "+j.y+"). Шаардлагатай ур чадвар: "+j.s.join(", ")+". Юу хийх: "+(j.x||"")+". Сурах зүйл: "+(j.l||[]).join("; "):"Тодорхой зар сонгоогүй."};
+const ctx=()=>"Оюутны мэдээлэл:\nНэр: "+V("v-name")+"\nСургууль: "+V("v-school")+" "+V("v-gpa")+"\nУр чадвар: "+[...mine].join(", ")+"\nЗорилго: "+V("v-goal")+"\nТуршлага:\n"+V("v-work")+"\nҮйл ажиллагаа:\n"+V("v-act")+"\nХэл: "+V("v-lang")+"\nСертификат: "+V("v-cert")+"\n"+jobCtx();
+const RULE="Монгол хэлээр (кирилл) бич. Markdown тэмдэгт (**, #) бүү ашигла. Мэдээлэлд байхгүй баримт, тоо, байгууллага зохиож болохгүй; дутуу зүйлийг [нөхөх] гэж тэмдэглэ.";
+let busy=false;
+async function ask_ai(prompt,onText,btn){
+if(busy)return;let sm=window.claude?await claude.use("sample"):null;
+if(!sm)sm=async p=>{const r=await fetch("/api/ai",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({prompt:p})});if(r.status===429)throw{code:"rate_limited"};if(!r.ok)throw{code:"error"};return await r.json()};
+busy=true;const old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent="Бичиж байна…"}
+try{const r=await sm(prompt,{onText:({text})=>onText(text),cache:false});onText(r.text);return r.text}
+catch(e){const m=e&&e.code==="rate_limited"?"Хэт олон хүсэлт илгээлээ. Түр хүлээгээд дахин оролдоно уу.":e&&e.code==="not_granted"?"AI-г ашиглахыг зөвшөөрөөгүй байна.":"AI хариу өгч чадсангүй. Дахин оролдоно уу.";$("v-msg").textContent=m;["v-ai","p-out","t-fb"].forEach(i=>{if(/…$/.test($(i).textContent))$(i).textContent=m})}
+finally{busy=false;if(btn){btn.disabled=false;btn.textContent=old}}}
+function box(title,text){$("v-aititle").textContent=title;$("v-ai").textContent=text;$("v-aibox").hidden=false}
+const A=[
+["AI зорилго бичих",async b=>{const t=await ask_ai(ctx()+"\n\nДээрх мэдээлэлд тулгуурлан CV-ийн «Зорилго» хэсгийг 2–3 өгүүлбэрээр бич. Зөвхөн текстийг өг. "+RULE,x=>{},b);if(t){backup={k:"v-goal",v:$("v-goal").value};$("v-goal").value=t.trim();cv();$("v-undo").hidden=false}}],
+["AI туршлага сайжруулах",async b=>{if(!L("v-work").length){$("v-msg").textContent="Эхлээд туршлагаасаа нэг, хоёр мөр бичээрэй.";return}const t=await ask_ai(ctx()+"\n\nТуршлагын мөр бүрийг үйл үгээр эхлэсэн, үр дүнтэй, товч нэг өгүүлбэр болгож дахин бич. Мөр бүрт нэг. Мөрийн тоо хэвээр. Зөвхөн мөрүүдийг өг. "+RULE,x=>{},b);if(t){backup={k:"v-work",v:$("v-work").value};$("v-work").value=t.trim().replace(/^[•\-\s]+/gm,"");cv();$("v-undo").hidden=false}}],
+["AI зарт тааруулах",async b=>{if(!$("v-job").value){$("v-msg").textContent="Дээрээс зар сонгоно уу.";return}box("Зарт тааруулах зөвлөмж","Бичиж байна…");await ask_ai(ctx()+"\n\nЭнэ CV-г сонгосон зарт тааруулж өг. Дараах дарааллаар: 1) Тохирох хувь ба товч дүгнэлт. 2) CV-д нэмэх түлхүүр үг, ур чадвар (байхгүй бол яаж сурах). 3) Зорилгын хэсгийг зарт тааруулан дахин бичсэн хувилбар. 4) Туршлагын мөрүүдээс аль нь хамгийн хамааралтай, яаж өөрчлөх. "+RULE,t=>box("Зарт тааруулах зөвлөмж",t),b)}],
+["AI танилцуулах захидал",async b=>{box("Танилцуулах захидал","Бичиж байна…");await ask_ai(ctx()+"\n\nСонгосон зарт зориулж 150–200 үгтэй танилцуулах захидал бич: мэндчилгээ, яагаад энэ байгууллага, миний тохирох зүйл, төгсгөл. Хүндэтгэлтэй, байгалийн өнгө аястай. "+RULE,t=>box("Танилцуулах захидал",t),b)}],
+["AI CV шүүмж",async b=>{box("CV шүүмж","Үнэлж байна…");await ask_ai("Доорх CV-г хатуу боловч дэмжсэн байдлаар үнэл.\n\n"+cvText()+"\n\n"+jobCtx()+"\n\nДараах хэлбэрээр: Оноо /100. Давуу тал (3). Засах зүйл (5, тодорхой жишээтэй). Дутуу хэсэг. "+RULE,t=>box("CV шүүмж",t),b)}]];
+A.forEach(([t,f],k)=>{const b=el("button","btn sm"+(k>1?" ghost":""),t);b.type="button";b.onclick=()=>f(b);$("v-btns").append(b)});
+$("v-undo").onclick=()=>{if(backup){$(backup.k).value=backup.v;backup=null;cv()}$("v-undo").hidden=true};
+$("v-aicopy").onclick=async()=>{try{await navigator.clipboard.writeText($("v-ai").textContent);$("v-aicopy").textContent="Хуулсан"}catch{getSelection().selectAllChildren($("v-ai"))}setTimeout(()=>$("v-aicopy").textContent="Хуулах",2000)};
+$("v-job").onchange=()=>{};
+(async()=>{try{const d=window.claude&&await claude.use("downloads");if(d){$("v-dl").hidden=false;$("v-dl").onclick=()=>d.save({filename:"CV.txt",data:cvText()}).catch(()=>{})}}catch{}})();
+$("p-ai").onclick=async()=>{const todo=items.filter((_,i)=>!done.has(i));$("p-out").hidden=false;$("p-out").textContent="Төлөвлөж байна…";
+const nearest=jobs.filter(j=>j.d&&left(j.d)>=0).sort((a,b)=>left(a.d)-left(b.d))[0];
+await ask_ai("Оюутан дадлагад хүсэлт илгээхээр бэлтгэж байна. Дуусаагүй бэлтгэл: "+(todo.join("; ")||"бүгд дууссан")+". Сонгосон ур чадвар: "+([...mine].join(", ")||"сонгоогүй")+". "+jobCtx()+". Ойрын зарын хугацаа: "+(nearest?nearest.t+", "+left(nearest.d)+" хоног үлдсэн":"тодорхойгүй")+".\n\nДуусаагүй зүйл бүрт тохирсон, 7 хоногийн бодит төлөвлөгөө гарга: өдөр бүр 1–2 жижиг алхам, ойролцоо хугацаатай. "+RULE,t=>{$("p-out").textContent=t},$("p-ai"))};
+$("t-ai").onclick=async()=>{const a=$("t-ans").value.trim();if(!a){$("t-fb").hidden=false;$("t-fb").textContent="Эхлээд хариултаа бичнэ үү.";return}$("t-fb").hidden=false;$("t-fb").textContent="Үнэлж байна…";
+await ask_ai("Ярилцлагын асуулт: "+qs[qi][0]+"\nОюутны хариулт: "+a+"\n"+jobCtx()+"\n\nХариултыг үнэл: Оноо /10. Сайн тал. Сайжруулах 2–3 зүйл. Сайжруулсан жишээ хариулт (оюутны өгсөн баримтад үндэслэн). "+RULE,t=>{$("t-fb").textContent=t},$("t-ai"))};
+if(!window.claude){$("v-dl").hidden=false;$("v-dl").onclick=()=>{const k=document.createElement("a");k.href=URL.createObjectURL(new Blob([cvText()],{type:"text/plain"}));k.download="CV.txt";k.click()}}
+prog();render();mineList();compList();cv();ask();feat();route();
+</script>
+
+</body></html>
